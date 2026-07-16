@@ -1,0 +1,19 @@
+{
+  "name": "obsidian-inbox-ai-processor",
+  "version": "0.6.0",
+  "description": "AI-assisted inbox triage and experience-card generation for Obsidian.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "check": "node --check src/main.js"
+  },
+  "keywords": ["obsidian", "inbox", "ai", "knowledge-management"],
+  "author": "Xiaolou",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "obsidian": "latest"
+  }
+}
