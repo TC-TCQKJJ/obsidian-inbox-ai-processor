@@ -1,7 +1,7 @@
 {
   "id": "inbox-ai-processor",
   "name": "收件箱 AI 初筛",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "minAppVersion": "1.8.7",
   "description": "提炼收件箱内容的核心判断、机制、调用场景，并生成可验证的经验卡片。",
   "author": "小楼",

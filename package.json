@@ -1,6 +1,6 @@
 {
   "name": "obsidian-inbox-ai-processor",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "AI-assisted inbox triage and experience-card generation for Obsidian.",
   "main": "main.js",
   "scripts": {
