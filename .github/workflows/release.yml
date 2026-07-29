@@ -18,6 +18,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Verify release version
+        shell: bash
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          manifest_version="$(node -p "require('./manifest.json').version")"
+          package_version="$(node -p "require('./package.json').version")"
+          test "$tag" = "$manifest_version"
+          test "$tag" = "$package_version"
       - name: Install dependencies
         run: npm ci
       - name: Check and build
@@ -33,4 +41,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="${GITHUB_REF#refs/tags/}"
-          gh release create "$tag" --title "$tag" --draft main.js manifest.json
+          gh release create "$tag" \
+            --title "$tag" \
+            --draft \
+            --generate-notes \
+            main.js \
+            manifest.json
