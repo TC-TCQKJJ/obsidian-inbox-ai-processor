@@ -102,6 +102,9 @@ class InboxAIProcessorPlugin extends Plugin {
       this.app.vault.on("modify", (file) => {
         if (this.isInboxNote(file)) {
           this.scheduleConfirmation(file.path);
+          if (this.settings.enabled) {
+            this.schedule(file.path);
+          }
         }
       }),
     );
